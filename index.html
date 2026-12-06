@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#e9eddf" />
+  <title>Type Garden — Grow Your Typing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Type Garden home">
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <span>type garden</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <button class="nav-button active" type="button">Practice</button>
+      <button class="nav-button" type="button" id="statsButton">Stats</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="controls" aria-label="Practice settings">
+      <div class="control-group">
+        <span class="control-label">Time</span>
+        <button class="time-button active" data-time="30">30</button>
+        <button class="time-button" data-time="60">60</button>
+        <button class="time-button" data-time="120">120</button>
+      </div>
+      <div class="control-group mode-control">
+        <span class="control-label">Mode</span>
+        <button class="mode-button active" data-mode="words">words</button>
+        <button class="mode-button" data-mode="quotes">quotes</button>
+      </div>
+      <button class="restart-button" id="restartButton" type="button" aria-label="Restart practice" title="Restart">
+        ↻
+      </button>
+    </section>
+
+    <section class="garden" aria-label="Typing practice">
+      <div class="metric-panel">
+        <div class="metric">
+          <span class="metric-value" id="wpm">0</span>
+          <span class="metric-label">wpm</span>
+        </div>
+        <div class="metric">
+          <span class="metric-value" id="accuracy">100</span>
+          <span class="metric-label">accuracy %</span>
+        </div>
+        <div class="metric time-metric">
+          <span class="metric-value" id="timer">30</span>
+          <span class="metric-label">seconds</span>
+        </div>
+      </div>
+
+      <div class="typing-card">
+        <div class="text-display" id="textDisplay" tabindex="0" aria-label="Text to type"></div>
+        <textarea id="typingInput" class="typing-input" aria-label="Type the displayed text" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+      </div>
+
+      <p class="hint" id="hint">Click the garden and start typing</p>
+    </section>
+  </main>
+
+  <div class="completion-modal" id="completionModal" role="dialog" aria-modal="true" aria-labelledby="resultTitle" hidden>
+    <div class="modal-card">
+      <span class="modal-sprout" aria-hidden="true">✦</span>
+      <h2 id="resultTitle">A lovely little session</h2>
+      <div class="result-grid">
+        <div><strong id="finalWpm">0</strong><span>WPM</span></div>
+        <div><strong id="finalAccuracy">100%</strong><span>Accuracy</span></div>
+      </div>
+      <button type="button" id="growAgainButton">Grow again</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
