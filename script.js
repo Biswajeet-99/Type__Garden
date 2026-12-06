@@ -56,6 +56,7 @@ function resetTest() {
     ? quotes[Math.floor(Math.random() * quotes.length)]
     : makeWordText();
   renderText("");
+  typingInput.focus({ preventScroll: true });
 }
 
 function renderText(value) {
@@ -78,9 +79,17 @@ function startTimer() {
   timer = setInterval(() => {
     timeLeft--;
     timerElement.textContent = timeLeft;
+    pulseMetric(timerElement);
     updateStats();
     if (timeLeft <= 0) finishTest();
   }, 1000);
+}
+
+function pulseMetric(element) {
+  element.classList.remove("pulse");
+  void element.offsetWidth;
+  element.classList.add("pulse");
+  setTimeout(() => element.classList.remove("pulse"), 180);
 }
 
 function updateStats() {
@@ -93,8 +102,15 @@ function updateStats() {
   const elapsed = started ? Math.max(1, duration - timeLeft) : 1;
   const wpm = Math.round((correct / 5) / (elapsed / 60));
   const accuracy = value.length ? Math.round((correct / value.length) * 100) : 100;
-  wpmElement.textContent = Number.isFinite(wpm) ? wpm : 0;
-  accuracyElement.textContent = accuracy;
+
+  const nextWpm = Number.isFinite(wpm) ? wpm : 0;
+  if (wpmElement.textContent !== String(nextWpm)) {
+    wpmElement.textContent = nextWpm;
+    pulseMetric(wpmElement);
+  }
+  if (accuracyElement.textContent !== String(accuracy)) {
+    accuracyElement.textContent = accuracy;
+  }
 }
 
 function finishTest() {
